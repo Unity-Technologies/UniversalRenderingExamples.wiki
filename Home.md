@@ -8,12 +8,12 @@ Showcases a setup with a weapon that renders with a different FOV(Field of View)
 
 ---
 ![Toon Outline][OutlineMain]
-### [Toon Outline](toonoutline)
+### Toon Outline - Details to come
 Showcases a setup to create an effect of Toon styled outlines, there are two approaches in the example, a post-process one and a hull mesh approach. One example uses a custom _RendererFeature_ and both use custom shaders.
 
 ---
 ![Occlusion][OcclusionMain]
-### [Occlusion](occlusion)
+### [Occlusion - Details to come
 Showcases a setup useful to create effects when an object moves behind another one. Zero code needed, Shadergraph used for dither effect.
 
 [FPSMain]: https://gdurl.com/BI-M
