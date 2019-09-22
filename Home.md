@@ -1,4 +1,4 @@
-# Welcome to the LWRP-CustomRendererExamples wiki!
+# Welcome to the UniversalRenderingExamples wiki!
 
 There are currently 3 examples in this project, for more detailed information on how they are put together look at the respective pages below:
 
