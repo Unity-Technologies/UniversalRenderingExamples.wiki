@@ -14,11 +14,11 @@ The scene has one player camera, and one camera for each 3D skybox. In the commo
 ![CameraSetup][Cameras]
 
 The player camera is used as normal, except its render type is set to `Overlay` because we want to render the player scene "on top" of the planets and stars. Since the stars are the furthest away, the camera rendering them will have its render type set to `Base`. The `PlanetCam` sits in the middle and therefore its render type is also `Overlay`.
-Each of the skybox cameras are moved out the of playable area.
+Each of the skybox cameras are moved out the of playable area. 
 
-In the order of the stack it is important that the planet camera sits behind the player camera.
+The two overlay cameras are added to the stack of the base camera, orderes such that the planets are rendered before the player camera:
 
-// Picture
+![StackOrder][Stack]
 
 When the player flies around in the space ship, the planets and stars will stand still since their cameras aren't moving. This can be solved using a simple script which will be put on the skybox cameras. The script will have a reference to the player camera and, each frame, make sure that their rotations align:
 `transform.rotation = playerCam.rotation`
@@ -31,3 +31,4 @@ Since the position of the skybox cameras is not changing, no parallax will be vi
 
 [3dSkyboxMain]: https://gdurl.com/mRhU
 [Cameras]: https://gdurl.com/mb2Y
+[Stack]: https://gdurl.com/UHid
