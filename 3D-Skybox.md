@@ -27,4 +27,4 @@ Since the position of the skybox cameras is not changing, no parallax will be vi
 // picture going through
 
 [3dSkyboxMain]: https://gdurl.com/mRhU
-[Cameras] : https://gdurl.com/mb2Y
+[Cameras]: https://gdurl.com/mb2Y
