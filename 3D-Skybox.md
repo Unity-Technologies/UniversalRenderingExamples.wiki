@@ -27,8 +27,10 @@ When the player flies around in the space ship, the planets and stars will stand
 `transform.rotation = playerCam.rotation`
 
 Since the position of the skybox cameras is not changing, no parallax will be visible in the skybox when the player moves. To solve this we get the start position of the skybox camera in `start()` and keep it. Using a float variable `proportionality` we set the position of the camera each frame to be `startPos + playerCam.position * proportionality`. The lower the `proportionality` the less that skybox camera moves and the bigger the skybox will seem. In the space example the `proportionality` is 0 for the star camera and 0.0002 for the planet camera. This means that the stars will seem infinitely far away, and the planets will seem 5000 times larger than they actually are in the scene. If a non-zero proportionality is used, it is important to have boundaries for the playable area. Otherwise the player will be able to move up close to (and through) the sky box, breaking the illusion.
+
 ![Clipping][Clip]
 
+In the picture the closer planet is being clipped by the near clipping plane of the planet skybox camera.
 
 [3dSkyboxMain]: https://gdurl.com/mRhU
 [Cameras]: https://gdurl.com/mb2Y
