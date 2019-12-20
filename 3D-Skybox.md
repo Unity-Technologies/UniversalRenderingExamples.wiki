@@ -4,7 +4,9 @@ This demo showcases how Camera Stacking can be used to draw a 3-Dimensional Skyb
 - Uses Camera Stacking which is part of the URP Package
 - Different cameras for creating the illusion of grand scale
 
-A 3D Skybox is a miniature "subscene" residing outside the bounds of the playable area. It is rendered behind the playable are to create the illusion that the game world is much larger than it actually is. Compared to only having a 2D skybox, the elements in the 3D skybox have the advantage of being rendered in real time and can therefore contain animations, particles etc.
+A 3D Skybox is a miniature "subscene" residing outside the bounds of the playable area. It is rendered behind the playable area to create the illusion that the game world is much larger than it actually is. Compared to only having a 2D skybox, the elements in the 3D skybox have the advantage of being rendered in real time and can therefore contain animations, particles etc.
+
+![Main][3dSkyboxMain]
 
 ## The Setup
 The scene has one player camera, and one camera for each 3D skybox. In the common case, a single 3D skybox is enough to achieve the desired effect. In the space scene example however, since distances are so big, an additional camera has been created to render a 3D skybox with objects that are very far away (stars). This gives three cameras. One for rendering the player, one for rendering the planets, and one for rendering both the stars and a 2D skybox:
