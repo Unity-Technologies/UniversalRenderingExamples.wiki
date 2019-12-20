@@ -11,7 +11,7 @@ A 3D Skybox is a miniature "subscene" residing outside the bounds of the playabl
 ## The Setup
 The scene has one player camera, and one camera for each 3D skybox. In the common case, a single 3D skybox is enough to achieve the desired effect. In the space scene example however, since distances are so big, an additional camera has been created to render a 3D skybox with objects that are very far away (stars). This gives three cameras. One for rendering the player, one for rendering the planets, and one for rendering both the stars and a 2D skybox:
 
-![Main][3dSkyboxMain]
+![CameraSetup][Cameras]
 
 The player camera is used as normal, except its render type is set to `Overlay` because we want to render the player scene "on top" of the planets and stars. Each of the skybox cameras are moved well out the of playable area. Since the stars are the furthest away, the camera rendering them will have its render type set to `Base`. In the order of the stack it is important that the planet camera sits behind the player camera.
 
@@ -27,3 +27,4 @@ Since the position of the skybox cameras is not changing, no parallax will be vi
 // picture going through
 
 [3dSkyboxMain]: https://gdurl.com/mRhU
+[Cameras] : https://gdurl.com/mb2Y
