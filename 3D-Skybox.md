@@ -13,7 +13,10 @@ The scene has one player camera, and one camera for each 3D skybox. In the commo
 
 ![CameraSetup][Cameras]
 
-The player camera is used as normal, except its render type is set to `Overlay` because we want to render the player scene "on top" of the planets and stars. Each of the skybox cameras are moved well out the of playable area. Since the stars are the furthest away, the camera rendering them will have its render type set to `Base`. In the order of the stack it is important that the planet camera sits behind the player camera.
+The player camera is used as normal, except its render type is set to `Overlay` because we want to render the player scene "on top" of the planets and stars. Since the stars are the furthest away, the camera rendering them will have its render type set to `Base`. The `PlanetCam` sits in the middle and therefore its render type is also `Overlay`.
+Each of the skybox cameras are moved out the of playable area.
+
+In the order of the stack it is important that the planet camera sits behind the player camera.
 
 // Picture
 
