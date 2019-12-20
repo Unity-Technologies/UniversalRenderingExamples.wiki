@@ -9,6 +9,7 @@ A 3D Skybox is a miniature "subscene" residing outside the bounds of the playabl
 ![Main][3dSkyboxMain]
 
 ## The Setup
+### Configuring Cameras
 The scene has one player camera, and one camera for each 3D skybox. In the common case, a single 3D skybox is enough to achieve the desired effect. In the space scene example however, since distances are so big, an additional camera has been created to render a 3D skybox with objects that are very far away (stars). This gives three cameras. One for rendering the player, one for rendering the planets, and one for rendering both the stars and a 2D skybox:
 
 ![CameraSetup][Cameras]
@@ -19,6 +20,8 @@ Each of the skybox cameras are moved out the of playable area.
 The two overlay cameras are added to the stack of the base camera, orderes such that the planets are rendered before the player camera:
 
 ![StackOrder][Stack]
+
+### The Skybox Script
 
 When the player flies around in the space ship, the planets and stars will stand still since their cameras aren't moving. This can be solved using a simple script which will be put on the skybox cameras. The script will have a reference to the player camera and, each frame, make sure that their rotations align:
 `transform.rotation = playerCam.rotation`
