@@ -23,3 +23,5 @@ When the player flies around in the space ship, the planets and stars will stand
 Since the position of the skybox cameras is not changing, no parallax will be visible in in the skybox when the player moves. To solve this we get the start position of the skybox camera in `start()` and keep it. Using a float variable `proportionality` we set the position of the camera each frame to be `startPos + playerCam.position * proportionality`. The lower the `proportionality` the less that skybox camera moves and the bigger the skybox will seem. In the example the `proportionality` is 0 for the star camera and 0.0002 for the planet camera. If a non-zero proportionality is used, it is important to have boundaries for the playable area. Otherwise the player will be able to move up close to (and through) the sky box, breaking the illusion.
 
 // picture going through
+
+[FPSMain]: https://gdurl.com/BI-M
