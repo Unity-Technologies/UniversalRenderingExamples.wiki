@@ -30,7 +30,7 @@ Since the position of the skybox cameras is not changing, no parallax will be vi
 
 ![Clipping][Clip]
 
-In the picture the closer planet is being clipped by the near clipping plane of the planet skybox camera.
+In the picture the closer planet is being clipped by the near clipping plane of the planet skybox camera because the player has been allowed to freely move too close to it.
 
 [3dSkyboxMain]: https://gdurl.com/mRhU
 [Cameras]: https://gdurl.com/mb2Y
