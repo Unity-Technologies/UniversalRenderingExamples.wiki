@@ -6,7 +6,7 @@ This demo showcases how Camera Stacking can be used to draw a 3-Dimensional Skyb
 
 A 3D Skybox is a miniature "subscene" residing outside the bounds of the playable area. It is rendered behind the playable area to create the illusion that the game world is much larger than it actually is. Compared to only having a 2D skybox, the elements in the 3D skybox have the advantage of being rendered in real time and can therefore contain animations, particles etc.
 
-![Main][3dSkyboxMain]
+[[images/3D-Skybox/mainGif.gif]]
 
 ## The Setup
 ### Configuring Cameras
@@ -32,7 +32,6 @@ Since the position of the skybox cameras is not changing, no parallax will be vi
 
 In the picture the closer planet is being clipped by the near clipping plane of the planet skybox camera because the player has been allowed to freely move too close to it.
 
-[3dSkyboxMain]: https://gdurl.com/mRhU
 [Cameras]: https://gdurl.com/mb2Y
 [Stack]: https://gdurl.com/UHid
 [Clip]: https://gdurl.com/iyvy
