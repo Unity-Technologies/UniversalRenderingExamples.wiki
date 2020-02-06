@@ -1,6 +1,6 @@
 This demo showcases how Camera Stacking can be used to draw a 3-Dimensional Skybox which is used to improve visual fidelity of the unreachable areas of a scene.
 
-- Can be found at `_WipDemos/3DSkybox/3DSkybox.unity`
+- Can be found at `_CompletedDemos/3DSkybox/3DSkybox.unity`
 - Uses Camera Stacking which is part of the URP Package
 - Different cameras for creating the illusion of grand scale
 
@@ -13,6 +13,8 @@ A 3D Skybox is a miniature "subscene" residing outside the bounds of the playabl
 The scene has one player camera, and one camera for each 3D skybox. In the common case, a single 3D skybox is enough to achieve the desired effect. In the space scene example however, since distances are so big, an additional camera has been created to render a 3D skybox with objects that are very far away (stars). This gives three cameras. One for rendering the player, one for rendering the planets, and one for rendering both the stars and a 2D skybox:
 
 [[images/3D-Skybox/Cameras.png]]
+
+
 
 The player camera is used as normal, except its render type is set to `Overlay` because we want to render the player scene "on top" of the planets and stars. Since the stars are the furthest away, the camera rendering them will have its render type set to `Base`. The `PlanetCam` sits in the middle and therefore its render type is also `Overlay`.
 Each of the skybox cameras are moved out the of playable area. 
