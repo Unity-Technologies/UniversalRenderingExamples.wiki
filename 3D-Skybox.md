@@ -14,16 +14,25 @@ The scene has one player camera, and one camera for each 3D skybox. In the commo
 
 [[images/3D-Skybox/Cameras.png]]
 
-The camera stack list on the base camera determines the order which the overlay cameras should be rendered in (top to buttom). This intuitively means that the furthest away skybox should be the base camera, and that the planets and player should be drawn on top as overlay cameras. This is however not ideal for performance as any stars blocked by a planet, or planets blocked by the player, will be drawn regardless. Therefore, we would like to be able to draw the closer objects first. This is achieved by having a different render pipeline for each camera. Each render pipeline will override the stencil buffer such that the overlaying camera does not draw on top of what is already there.
+The camera stack list on the base camera determines the order which the overlay cameras should be rendered in (top to buttom). This intuitively means that the skybox furthest away should be the base camera, and that the planets and player should be drawn on top as overlay cameras. This is however not ideal for performance as any stars blocked by a planet, or planets blocked by the player, will be drawn regardless. Therefore, we would like to be able to draw the closer objects first. This is achieved by having a different render pipeline for each camera. Each render pipeline will override the stencil buffer such that the overlaying camera does not draw on top of what is already there.
 
-
-
-The player camera is used as normal, except its render type is set to `Overlay` because we want to render the player scene "on top" of the planets and stars. Since the stars are the furthest away, the camera rendering them will have its render type set to `Base`. The `PlanetCam` sits in the middle and therefore its render type is also `Overlay`.
-Each of the skybox cameras are moved out the of playable area. 
-
-The two overlay cameras are added to the stack of the base camera, orderes such that the planets are rendered before the player camera:
+The player camera render type is set to `Base` and is assigned the `3dSkyBox_Ship` render pipeline. The background will be drawn by another camera and should be set to `Uninitialized`. The stack is set up such that planets are drawn after the ship, and the stars are drawn last.
 
 [[images/3D-Skybox/Stack.png]]
+
+The `3dSkyBox_Ship` pipeline is set to override stencil and the settings are set such that the value of 1 is written to the buffer at the pixels where the ship is drawn. The ´Default Layer Mask´ can be set here, in order to ensure that the planets are never drawn by this camera.
+
+[[images/3D-Skybox/ShipPipeline.png]]
+
+The planet camera render type is set to `Overlay` and is assigned the `3dSkyBox_Planet` render pipeline. This pipeline also overrides the stencil buffer. We want to discard the pixels that were already drawn (value 1), so we compare with the equals function to the reference value 0. We want to mark these pixels as drawn and do that by inverting the stencil value.
+
+[[images/3D-Skybox/PlanetPipeline.png]]
+
+The star camera render type is also set to `Overlay` and is assigned the `3dSkyBox_StarBox` render pipeline. As the planet camera, this pipeline tests whether the contents of the buffer is equal to zero, which means that nothing has been drawn to the pixel. 
+
+[[images/3D-Skybox/StarPipeline.png]]
+
+Having a 3D Sykbox does not eliminate the need of a 2D skybox. We want the star camera to render a skybox in all remaining pixels but skyboxes are not available to overlay cameras. Therefore we add a render feature to the pipeline which will add a `DrawSkyboxPass`. PP
 
 ### The Skybox Script
 
