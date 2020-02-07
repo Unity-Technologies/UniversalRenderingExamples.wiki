@@ -16,23 +16,39 @@ The scene has one player camera, and one camera for each 3D skybox. In the commo
 
 The camera stack list on the base camera determines the order which the overlay cameras should be rendered in (top to buttom). This intuitively means that the skybox furthest away should be the base camera, and that the planets and player should be drawn on top as overlay cameras. This is however not ideal for performance as any stars blocked by a planet, or planets blocked by the player, will be drawn regardless. Therefore, we would like to be able to draw the closer objects first. This is achieved by having a different render pipeline for each camera. Each render pipeline will override the stencil buffer such that the overlaying camera does not draw on top of what is already there.
 
-The player camera render type is set to `Base` and is assigned the `3dSkyBox_Ship` render pipeline. The background will be drawn by another camera and should be set to `Uninitialized`. The stack is set up such that planets are drawn after the ship, and the stars are drawn last.
+### Player Camera
+
+The player camera render type is set to `Base` and is assigned the `3dSkyBox_Ship` render pipeline. The background will be drawn by another camera and should be set to `Uninitialized`. The stack is set up such that planets are drawn after the ship, and the stars are drawn last:
 
 [[images/3D-Skybox/Stack.png]]
 
-The `3dSkyBox_Ship` pipeline is set to override stencil and the settings are set such that the value of 1 is written to the buffer at the pixels where the ship is drawn. The ´Default Layer Mask´ can be set here, in order to ensure that the planets are never drawn by this camera.
+The render pipeline is setup to write "1" into the stencil buffer:
 
 [[images/3D-Skybox/ShipPipeline.png]]
 
-The planet camera render type is set to `Overlay` and is assigned the `3dSkyBox_Planet` render pipeline. This pipeline also overrides the stencil buffer. We want to discard the pixels that were already drawn (value 1) by the player camera, so we compare with the equals function to the reference value 0. We want to mark these pixels as drawn and do that by inverting the stencil value.
+- `Default Layer Mask` is set to ignore the `Skybox Layer` as is will be drawn later.
+- `Stencil` is overridden to contain a value of 1 in pixels where the ship has been drawn. This is used to determine where the planet camera should draw planets.
+
+### Planet Camera
+
+The planet camera render type is set to `Overlay` and is assigned the `3dSkyBox_Planet` render pipeline. Which overrides the stencil settings:
 
 [[images/3D-Skybox/PlanetPipeline.png]]
 
-The star camera render type is also set to `Overlay` and is assigned the `3dSkyBox_StarBox` render pipeline. As the planet camera, this pipeline tests whether the contents of the buffer is equal to zero, which means that nothing has been drawn to the pixel. 
+- Tests whether stencil buffer value is equal to zero
+    - This will discard pixels already drawn by the player camera.
+- Inverts the stencil value
+    - This will mark the newly drawn planets with non-zero stencil values.
+
+### Star Camera
+
+The star camera render type is also set to `Overlay` and is assigned the `3dSkyBox_StarBox` render pipeline. The render pipeline overrides the stencil settings and also draws a sky box:
 
 [[images/3D-Skybox/StarPipeline.png]]
 
-Having a 3D Sykbox does not eliminate the need of a 2D skybox. We want the star camera to render a skybox in all remaining pixels but skyboxes are not available to overlay cameras. Therefore we add a render feature to the pipeline which will add a `DrawSkyboxPass`. We want post-processing on all the previouslt drawn pixels which mean that post processing should be enabled on this camera, since it is the last one being drawn.
+- Tests whether the stencil buffer value is equal to zero
+    - The previous two cameras ensured non-zero values on pixels that should not be overdrawn.
+- The `SkyboxRenderFeature` simply adds a `DrawSkyboxPass` to the pipeline at the `AfterRenderingOpaques` event.
 
 ### The Skybox Script
 
