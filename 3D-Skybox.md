@@ -32,7 +32,7 @@ The star camera render type is also set to `Overlay` and is assigned the `3dSkyB
 
 [[images/3D-Skybox/StarPipeline.png]]
 
-Having a 3D Sykbox does not eliminate the need of a 2D skybox. We want the star camera to render a skybox in all remaining pixels but skyboxes are not available to overlay cameras. Therefore we add a render feature to the pipeline which will add a `DrawSkyboxPass`. 
+Having a 3D Sykbox does not eliminate the need of a 2D skybox. We want the star camera to render a skybox in all remaining pixels but skyboxes are not available to overlay cameras. Therefore we add a render feature to the pipeline which will add a `DrawSkyboxPass`. We want post-processing on all the previouslt drawn pixels which mean that post processing should be enabled on this camera, since it is the last one being drawn.
 
 ### The Skybox Script
 
