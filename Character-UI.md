@@ -27,6 +27,8 @@ Based on a number of Blur Passes, a blit with a blur shader is performed several
 
 ### Camera Setup
 
-The scene is set up with three cameras. `BaseCamera` for rendering the game, `ShopCamera` for rendering the NPC's in the UI and `PPCamera` for applying Post Processing to everything. The last camera is needed because the `ShopCamera` us being turned on an off. If Post Processing was applied to the base camera only, the character rendering in the UI would not receive processing.
+The scene is set up with three cameras. `BaseCamera` for rendering the game, `ShopCamera` for rendering the NPC's in the UI and `PPCamera` for applying Post Processing to everything. The last camera is needed because the `ShopCamera` is being toggled on an off. If Post Processing was applied to the base camera only, the character rendering in the UI would not receive processing.
 
-The camera stack of the `BaseCamera` is setup so that the Post Processing happens last:
+The camera stack of the `BaseCamera` is set up such that the Post Processing happens last:
+
+[[images/3D-Character-UI/Stack.png]]
