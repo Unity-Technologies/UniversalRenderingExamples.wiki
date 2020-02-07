@@ -15,13 +15,13 @@ In this example, overlay cameras are used when interacting with NPC's in the gam
 
 When the UI is open, we want to blur the background. This calls for having different renderers in the render pipeline asset: One that blurs the background image and one that doesn't. 
 
-[...]
+[[images/3D-Character-UI/Renderers.png]]
 
 The `3DCharacterUI-RP-Asset_Renderer` is standard and does not do anything special.
 
-The `3DCharacterUI-RP-Asset_Blur` has a renderer feature added. This feature contains settings that are used for blurring the rendered image. 
+The `3DCharacterUI-RP-Asset_Blur` has a renderer feature added. This feature contains settings that are used for blurring the rendered image:
 
-[...]
+[[images/3D-Character-UI/BlurRenderer.png]]
 
 Based on a number of Blur Passes, a blit with a blur shader is performed several times from the current image on screen. Based on when this pass is injected, it will blur different parts of the image. We want to blur only the parts rendered by the previous camera, so the `Render Pass Event` is set to `Before Rendering Opaques`. The blur material itself takes the average of 5 sampled pixels that are seleced based on an offset. 
 
