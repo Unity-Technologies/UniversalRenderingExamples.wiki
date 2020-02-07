@@ -3,7 +3,7 @@
 There are currently 3 examples in this project, for more detailed information on how they are put together look at the respective pages below:
 
 [[images/Home/Main.jpg]]
-### [FPS Camera Demo](fpsdemo)
+### [FPS Camera Demo](FPS-Demo)
 Showcases a setup with a weapon that renders with a different FOV(Field of View) than the scene. Zero code needed.
 
 ---
