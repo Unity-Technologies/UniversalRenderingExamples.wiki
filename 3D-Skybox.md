@@ -14,6 +14,8 @@ The scene has one player camera, and one camera for each 3D skybox. In the commo
 
 [[images/3D-Skybox/Cameras.png]]
 
+The camera stack list on the base camera determines the order which the overlay cameras should be rendered in (top to buttom). This intuitively means that the furthest away skybox should be the base camera, and that the planets and player should be drawn on top as overlay cameras. This is however not ideal for performance as any stars blocked by a planet, or planets blocked by the player, will be drawn regardless. Therefore, we would like to be able to draw the closer objects first. This is achieved by having a different render pipeline for each camera. Each render pipeline will override the stencil buffer such that the overlaying camera does not draw on top of what is already there.
+
 
 
 The player camera is used as normal, except its render type is set to `Overlay` because we want to render the player scene "on top" of the planets and stars. Since the stars are the furthest away, the camera rendering them will have its render type set to `Base`. The `PlanetCam` sits in the middle and therefore its render type is also `Overlay`.
