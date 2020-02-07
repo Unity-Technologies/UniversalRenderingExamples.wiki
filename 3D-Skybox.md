@@ -26,7 +26,7 @@ The render pipeline is setup to write "1" into the stencil buffer:
 
 [[images/3D-Skybox/ShipPipeline.png]]
 
-- `Default Layer Mask` is set to ignore the `Skybox Layer` as is will be drawn later.
+- `Default Layer Mask` is set to ignore the `Skybox` layer as it will be drawn later.
 - `Stencil` is overridden to contain a value of 1 in pixels where the ship has been drawn. This is used to determine where the planet camera should draw planets.
 
 ### Planet Camera
