@@ -2,7 +2,7 @@ This demo showcases how camera stacking can be used to present interesting UI el
 
 In this example, overlay cameras are used when interacting with NPC's in the game world. An overlay camera will render the NPC as part of the UI with matching lighting and animation.
 
-[[images/Home/Character.gif]]
+[[images/3D-Character-UI/Main.gif]]
 
 - Can be found at `_CompletedDemos/3DCharacterUI`
 - Uses Camera Stacking which is part of the URP Package
