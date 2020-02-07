@@ -24,7 +24,7 @@ The `3dSkyBox_Ship` pipeline is set to override stencil and the settings are set
 
 [[images/3D-Skybox/ShipPipeline.png]]
 
-The planet camera render type is set to `Overlay` and is assigned the `3dSkyBox_Planet` render pipeline. This pipeline also overrides the stencil buffer. We want to discard the pixels that were already drawn (value 1), so we compare with the equals function to the reference value 0. We want to mark these pixels as drawn and do that by inverting the stencil value.
+The planet camera render type is set to `Overlay` and is assigned the `3dSkyBox_Planet` render pipeline. This pipeline also overrides the stencil buffer. We want to discard the pixels that were already drawn (value 1) by the player camera, so we compare with the equals function to the reference value 0. We want to mark these pixels as drawn and do that by inverting the stencil value.
 
 [[images/3D-Skybox/PlanetPipeline.png]]
 
@@ -32,7 +32,7 @@ The star camera render type is also set to `Overlay` and is assigned the `3dSkyB
 
 [[images/3D-Skybox/StarPipeline.png]]
 
-Having a 3D Sykbox does not eliminate the need of a 2D skybox. We want the star camera to render a skybox in all remaining pixels but skyboxes are not available to overlay cameras. Therefore we add a render feature to the pipeline which will add a `DrawSkyboxPass`. PP
+Having a 3D Sykbox does not eliminate the need of a 2D skybox. We want the star camera to render a skybox in all remaining pixels but skyboxes are not available to overlay cameras. Therefore we add a render feature to the pipeline which will add a `DrawSkyboxPass`. 
 
 ### The Skybox Script
 
