@@ -3,8 +3,8 @@ This demo showcases a setup to render first person perspective objects with a FO
 
 [[images/FPS-Demo/Main.gif]]
 
-- Can be found at `_CompletedDemos/FPSCameraCompleted/FPSCameraDemo.unity`
-- Uses the `Render Objects (Experimental)` feature that is provided with the LWRP Package
+- Can be found at `_CompletedDemos/FPS/FPSRenderPass/FPSCameraDemo.unity`
+- Uses the `Render Objects (Experimental)` feature that is provided with the URP Package
 - Different FOV for GameObjects with the Layer set to `First Person Objects`
 - Depth settings to avoid rendering inside close objects like walls
 - Stencil settings to properly handle transparencies
@@ -22,7 +22,7 @@ We need three `Render Objects (Experimental)` features and to also override both
 this __Renderer Feature__ is rendering the opaque parts of the weapon
 
 [[images/FPS-Demo/Opaque.png]]
-  - Uses `Before Rendering Opaques` event to execute before the LWRP _Forward Opaque_ Pass
+  - Uses `Before Rendering Opaques` event to execute before the URP _Forward Opaque_ Pass
   - Filters `Opaque` renderers that have been tagged `First Person Objects`
   - Overrides `Stencil`
     - `Value` that will be used set to 1
@@ -36,7 +36,7 @@ this __Renderer Feature__ is rendering the opaque parts of the weapon
 this __Renderer Feature__ renders the transparent parts of the weapon that overlap with the _Opaque_ parts
 
 [[images/FPS-Demo/Trans.png]]
-  - Uses `After Rendering Tranparents` event to execute after the LWRP _Forward Transparent_ Pass
+  - Uses `After Rendering Tranparents` event to execute after the URP _Forward Transparent_ Pass
   - Filters `Transparent` renderers that have been tagged `First Person Objects`
   - Overrides `Stencil`
     - `Value` that will be used set to 1
@@ -49,7 +49,7 @@ this __Renderer Feature__ renders the transparent parts of the weapon that overl
 this __Renderer Feature__ renders the transparent parts of the weapon that _do not_ overlap with the _Opaque_ parts but always render over the scene regardless of depth.
 
 [[images/FPS-Demo/TransOverlay.png]]
-  - Uses `After Rendering Tranparents` event to execute after the LWRP _Forward Transparent_ Pass and after the previous pass due to the ordering in the list
+  - Uses `After Rendering Tranparents` event to execute after the URP _Forward Transparent_ Pass and after the previous pass due to the ordering in the list
   - Filters `Transparent` renderers that have been tagged `First Person Objects`
   - Overrides `Depth`
     - `Depth Test` is set to `Always` to make sure regardless of the existing depth value, we always pass.
