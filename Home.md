@@ -13,5 +13,5 @@ Showcases a setup to create an effect of Toon styled outlines, there are two app
 
 ---
 [[images/Occlusion/Main.gif]]
-### [Occlusion - Details to come
+### [Occlusion](Occlusion)
 Showcases a setup useful to create effects when an object moves behind another one. Zero code needed, Shadergraph used for dither effect.
