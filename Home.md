@@ -12,6 +12,6 @@ Showcases a setup with a weapon that renders with a different FOV(Field of View)
 Showcases a setup to create an effect of Toon styled outlines, there are two approaches in the example, a post-process one and a hull mesh approach. One example uses a custom _RendererFeature_ and both use custom shaders.
 
 ---
-[[images/Home/Occlusion.gif]]
+[[images/Occlusion/Main.gif]]
 ### [Occlusion - Details to come
 Showcases a setup useful to create effects when an object moves behind another one. Zero code needed, Shadergraph used for dither effect.
