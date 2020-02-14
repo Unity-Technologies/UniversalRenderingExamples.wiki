@@ -6,13 +6,13 @@ The demo contains two different approaches to outlining which each depend on a d
 
 ### Hull Effect
 
-[[image/Toon-Outline/Hull.png]]
+[[images/Toon-Outline/Hull.png]]
 
 The first example uses the `Render Objects` feature to render a hull version of each mesh after the opaque version. The shader for this method is unlit and pushes the vertices of the mesh outwards along their normal and only renders the backfaces applying a color. This method is easy to implement and layer masks can be used to determine which objects will have the outline. 
 
 ### Post Effect
 
-[[image/Toon-Outline/Post.png]]
+[[images/Toon-Outline/Post.png]]
 
 The second example uses the `Blit` renderer feature to apply an outline effect after the image has finished rendering. This effect uses the opaque texture which should be enabled in the renderer. The material overridden by the blit renderer feature determines the outline based on a debth texture and blends it with the opaque texture which is the `_MainTex` of the shader.
 
