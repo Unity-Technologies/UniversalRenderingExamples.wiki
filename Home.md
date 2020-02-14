@@ -7,8 +7,8 @@ There are currently 3 examples in this project, for more detailed information on
 Showcases a setup with a weapon that renders with a different FOV(Field of View) than the scene. Zero code needed.
 
 ---
-[[images/Home/Outline.gif]]
-### Toon Outline - Details to come
+[[images/Toon-Outline/Main.gif]]
+### [Toon Outline](Toon-Outline)
 Showcases a setup to create an effect of Toon styled outlines, there are two approaches in the example, a post-process one and a hull mesh approach. One example uses a custom _RendererFeature_ and both use custom shaders.
 
 ---
