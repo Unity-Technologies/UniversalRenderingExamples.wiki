@@ -3,6 +3,9 @@
 There are currently 3 examples in this project, for more detailed information on how they are put together look at the respective pages below:
 
 [[images/Home/Main.jpg]]
+
+---
+[[images/FPS-Demo/Main.gif]]
 ### [FPS Camera Demo](FPS-Demo)
 Showcases a setup with a weapon that renders with a different FOV(Field of View) than the scene. Zero code needed.
 
@@ -15,3 +18,13 @@ Showcases a setup to create an effect of Toon styled outlines, there are two app
 [[images/Occlusion/Main.gif]]
 ### [Occlusion](Occlusion)
 Showcases a setup useful to create effects when an object moves behind another one. Zero code needed, Shadergraph used for dither effect.
+
+---
+[[images/3D-Skybox/Main.gif]]
+### [3D Skybox](3D-Skybox)
+Showcases a setup where camera stacking is used to create the illusion of scale by rendering a 3D skybox.
+
+---
+[[images/Gradient-Fog/Main.gif]]
+### [Gradient Fog](Gradient-Fog)
+Showcases a setup where a custom renderer feature is written to apply a post processing effect which is described with a shadergraph. 
