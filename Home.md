@@ -1,8 +1,8 @@
 # Welcome to the UniversalRenderingExamples wiki!
 
-There are currently 3 examples in this project, for more detailed information on how they are put together look at the respective pages below:
-
 [[images/Home/Main.jpg]]
+
+There are currently 5 examples in this project, for more detailed information on how they are put together look at the respective pages below:
 
 ---
 [[images/FPS-Demo/Main.gif]]
